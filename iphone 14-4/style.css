@@ -1,0 +1,233 @@
+/* استيراد خط Poppins من جوجل فونتس */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
+
+/* إعادة تعيين جميع العناصر وتعيين الأنماط الأساسية */
+*{
+    margin: 0; /* إزالة الهامش الافتراضي */
+    padding: 0; /* إزالة الحشو الافتراضي */
+    box-sizing: border-box; /* تضمين الحشو والحدود في العرض/الارتفاع الإجمالي للعنصر */
+    font-family: 'Poppins', sans-serif; /* تعيين الخط الافتراضي إلى Poppins */
+}
+
+/* تنسيق body - يوسّط المحتوى عمودياً وأفقياً */
+body{
+    display: flex; /* استخدام flexbox للتوسيط */
+    justify-content: center; /* توسيط أفقي */
+    align-items: center; /* توسيط عمودي */
+    min-height: 100vh; /* ارتفاع كامل للشاشة */
+    background: #fff; /* خلفية بيضاء */
+}
+
+/* الحاوية الرئيسية - تحاكي شاشة هاتف */
+.box{
+    position: relative; /* يسمح بالوضع المطلق للعناصر الفرعية */
+    width: 300px; /* عرض الهاتف */
+    height: 600px; /* ارتفاع الهاتف */
+    background: #666; /* خلفية رمادية داكنة لإطار الهاتف */
+    border-radius: 50px; /* زوايا مستديرة مثل الهواتف الحديثة */
+}
+
+/* إنشاء تأثير حد داخلي لإطار الهاتف */
+.box::before{
+    content: ''; /* مطلوب للعناصر الزائفة */
+    position: absolute; /* الوضع بالنسبة لـ .box */
+    inset: 3px; /* اختصار لـ top, right, bottom, left جميعها 3px */
+    background: #000; /* خلفية سوداء */
+    border-radius: 48px; /* نصف قطر أصغر قليلاً من العنصر الأب */
+}
+
+/* الحاوية الداخلية - تمثل شاشة الهاتف */
+.inner{
+    position: absolute; /* الوضع بالنسبة لـ .box */
+    inset: 3px; /* الوضع 3px من جميع الجوانب */
+    background: url(iphone-god.jpg); /* صورة خلفية للشاشة */
+    background-size: cover; /* تغطية المساحة بالكامل بالصورة */
+    background-position: center; /* توسيط صورة الخلفية */
+    border-radius: 48px; /* مطابقة نصف قطر الحدود لـ .box::before */
+    border: 10px solid #000; /* حد أسود للشاشة */
+    display: flex; /* استخدام flexbox */
+    justify-content: center; /* توسيط المحتوى أفقيًا */
+    opacity: 0; /* الشفافية - مخفي في البداية */
+    transition: 0.5s; /* تأثير انتقال لمدة 0.5 ثانية */
+}
+
+/* عند التمرير فوق .box، تظهر الحاوية الداخلية */
+.box:hover .inner{
+    opacity: 1; /* تصبح مرئية بالكامل */
+}
+
+/* تنسيق الأزرار الجانبية (زر الطاقة، زر الصوت، إلخ) */
+.btn {
+    position: absolute; /* الوضع المطلق داخل .box */
+    top: 110px; /* المسافة من الأعلى */
+    left: -2px; /* المسافة من اليسار (خارج الحاوية) */
+    width: 3px; /* العرض */
+    height: 26px; /* الارتفاع */
+    border-top-left-radius: 4px; /* زاوية مستديرة أعلى اليسار */
+    border-bottom-left-radius: 4px; /* زاوية مستديرة أسفل اليسار */
+    background: radial-gradient(#ccc,#666,#222); /* خلفية متدرجة */
+    z-index: 10; /* ضمان ظهورها فوق العناصر الأخرى */
+}
+
+/* الزر الثاني (ربما زر رفع الصوت) */
+.btn.btn2{
+    top: 160px; /* مسافة مختلفة من الأعلى */
+    height: 40px; /* ارتفاع أكبر */
+}
+
+/* الزر الثالث (ربما زر خفض الصوت) */
+.btn.btn3{
+    top: 220px; /* مسافة مختلفة من الأعلى */
+    height: 40px; /* ارتفاع أكبر */
+}
+
+/* الزر الجانبي الأيمن (ربما زر كتم الصوت) */
+.rightSideBtn{
+    position: absolute; /* الوضع المطلق داخل .box */
+    top: 170px; /* المسافة من الأعلى */
+    right: -2px; /* المسافة من اليمين (خارج الحاوية) */
+    width: 3px; /* العرض */
+    height: 70px; /* الارتفاع */
+    border-top-right-radius: 4px; /* زاوية مستديرة أعلى اليمين */
+    border-bottom-right-radius: 4px; /* زاوية مستديرة أسفل اليمين */
+    background: radial-gradient(#ccc,#666,#222); /* خلفية متدرجة */
+    z-index: 10; /* ضمان ظهورها فوق العناصر الأخرى */
+}
+
+/* Dynamic Island - الميزة الحديثة في هواتف آيفون */
+.island_popup{
+    position: absolute; /* الوضع المطلق داخل .inner */
+    top: 10px; /* المسافة من الأعلى */
+    width: 90px; /* العرض الأولي */
+    height: 25px; /* الارتفاع الأولي */
+    background: #000; /* خلفية سوداء */
+    border-radius: 20px; /* زوايا مستديرة */
+    transition: 0.5s ease-in-out; /* تأثير انتقال سلس */
+    display: flex; /* استخدام flexbox */
+    justify-content: center; /* توسيط أفقي */
+    align-items: center; /* توسيط عمودي */
+}
+
+/* عند التمرير فوق Dynamic Island */
+.island_popup:hover{
+    width: 200px; /* يصبح أوسع */
+    height: 25px; /* يبقى نفس الارتفاع */
+}
+
+/* عندما يكون Dynamic Island نشطًا */
+.island_popup.active{
+    width: 250px; /* يصبح أوسع */
+    height: 60px; /* يصبح أطول */
+    border-radius: 50px; /* زوايا أكثر استدارة */
+}
+
+/* حاوية المحتوى داخل Dynamic Island */
+.content{
+    position: relative; /* الوضع النسبي */
+    display: flex; /* استخدام flexbox */
+    width: 100%; /* عرض كامل */
+    justify-content: space-between; /* توزيع المساحة بين العناصر */
+    padding: 10px; /* حشو داخلي */
+    line-height: 25px; /* ارتفاع السطر */
+}
+
+/* نص جهات الاتصال داخل Dynamic Island */
+.content p{
+    color: #fff; /* لون أبيض */
+    font-size: 0.6rem; /* حجم خط صغير */
+    cursor: default; /* مؤشر افتراضي */
+    visibility: hidden; /* مخفي في البداية */
+    opacity: 0; /* شفاف في البداية */
+    transition: 0.5s; /* تأثير انتقال */
+}
+
+/* قسم الأزرار داخل Dynamic Island */
+.action{
+    position: relative; /* الوضع النسبي */
+    top: 5px; /* مسافة من الأعلى */
+    color: #fff; /* لون أبيض */
+    display: flex; /* استخدام flexbox */
+    gap: 12px; /* مسافة بين الأزرار */
+    transition: 0.5s; /* تأثير انتقال */
+    visibility: hidden; /* مخفي في البداية */
+    opacity: 0; /* شفاف في البداية */
+}
+
+.island_popup.active .action{
+    top: 12px;
+}
+
+/* أيقونة الاتصال الحمراء (ربما لرفض المكالمة) */
+ion-icon.red{
+    color: #fd443d; /* لون أحمر */
+    transform: rotate(135deg); /* تدوير 135 درجة */
+    cursor: pointer; /* مؤشر يد عند التمرير */
+    transition: 0.5s; /* تأثير انتقال */
+}
+
+/* أيقونة الاتصال الخضراء (ربما لقبول المكالمة) */
+ion-icon.green{
+    color: #31d059; /* لون أخضر */
+    cursor: pointer; /* مؤشر يد عند التمرير */
+    transition: 0.5s; /* تأثير انتقال */
+}
+
+/* عندما يكون Dynamic Island في حالة hover أو active، يظهر النص والأزرار */
+.island_popup:hover p,
+.island_popup.active p,
+.island_popup:hover .action,
+.island_popup.active .action {
+    visibility: visible; /* يصبح مرئي */
+    opacity: 1; /* يصبح معتم بالكامل */
+    transition-delay: 0.25s; /* تأخير قبل البدء */
+}
+
+/* عندما يكون Dynamic Island نشطًا، تظهر أيقونة الرفع مع تأثير دائري */
+.island_popup.active ion-icon.red{
+    background: #fd443d; /* خلفية حمراء */
+    color: #fff; /* لون أبيض */
+    border-radius: 50%; /* دائري بالكامل */
+    box-shadow: 0 0 0 8px #fd443d; /* ظل دائري */
+    margin-right: 12px; /* مسافة من اليمين */
+}
+
+/* عندما يكون Dynamic Island نشطًا، تظهر أيقونة القبول مع تأثير دائري */
+.island_popup.active ion-icon.green{
+    background: #31d059; /* خلفية خضراء */
+    color: #fff; /* لون أبيض */
+    border-radius: 50%; /* دائري بالكامل */
+    box-shadow: 0 0 0 8px #31d059; /* ظل دائري */
+    margin-right: 8px; /* مسافة من اليمين */
+}
+
+/* ========== التصحيح ========== */
+.details{
+    position: relative; /* تعيين الوضع النسبي */
+    display: flex; /* استخدام flexbox */
+    align-items: center; /* توسيط العناصر عمودياً */
+}
+
+.details .imgBx{
+    position: relative; /* تعيين الوضع النسبي */
+    width: 0; /* العرض صفر - مخفي */
+    height: 0; /* الارتفاع صفر - مخفي */
+    background: #fff; /* خلفية بيضاء */
+    border-radius: 50%; /* دائري بالكامل */
+    overflow: hidden; /* إخفاء أي جزء يخرج خارج الدائرة */
+    transition: 0.5s; /* تأثير انتقال لمدة 0.5 ثانية */
+}
+
+.island_popup.active .details .imgBx{
+    width: 40px; /* عرض 40px عند التفعيل */
+    height: 40px; /* ارتفاع 40px عند التفعيل */
+    margin-right: 8px; /* مسافة 8px من اليمين */
+}
+
+.details .imgBx img {
+    position: absolute; /* وضع مطلق داخل الحاوية */
+    top: 0; /* من الأعلى 0 */
+    left: 0; /* من اليسار 0 */
+    width: 100%; /* عرض 100% من الحاوية */
+    height: 100%; /* ارتفاع 100% من الحاوية */
+    object-fit: cover; /* تغطية المساحة مع الحفاظ على التناسب */
+}
